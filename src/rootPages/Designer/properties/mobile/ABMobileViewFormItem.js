@@ -60,7 +60,14 @@ export default function (AB) {
             },
          ].concat(elements);
 
-         return super.ui(_ui, rules);
+         const ui = super.ui(_ui, rules);
+
+         // The base "Name" box sets .label, which a form item shows next to
+         // its input, so call it what it is.
+         const labelInput = ui.elements.find((e) => e.id == ids.label);
+         if (labelInput) labelInput.label = L("Label");
+
+         return ui;
       }
 
       populate(view) {
